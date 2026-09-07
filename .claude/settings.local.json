@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(New-Item -ItemType Directory -Force d:\\\\task-managementv1\\\\app\\\\Http\\\\Controllers\\\\Admin)",
+      "PowerShell(New-Item -ItemType Directory -Force d:\\\\task-managementv1\\\\resources\\\\views\\\\layouts)",
+      "PowerShell(New-Item -ItemType Directory -Force d:\\\\task-managementv1\\\\resources\\\\views\\\\dashboard)",
+      "PowerShell(New-Item -ItemType Directory -Force d:\\\\task-managementv1\\\\resources\\\\views\\\\tasks)",
+      "PowerShell(New-Item -ItemType Directory -Force d:\\\\task-managementv1\\\\resources\\\\views\\\\admin\\\\users)",
+      "PowerShell(New-Item -ItemType Directory -Force d:\\\\task-managementv1\\\\resources\\\\views\\\\admin\\\\statuses)",
+      "PowerShell(New-Item -ItemType Directory -Force d:\\\\task-managementv1\\\\resources\\\\views\\\\partials)",
+      "PowerShell(cd d:\\\\task-managementv1; php artisan config:clear 2>&1; php -r \"require 'vendor/autoload.php'; \\\\$app = require 'bootstrap/app.php'; echo 'OK';\" 2>&1)"
+    ]
+  }
+}
