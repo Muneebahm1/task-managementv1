@@ -1,7 +1,8 @@
-<?php
+﻿<?php
 
 use App\Http\Controllers\Admin\ContactController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboard;
+use App\Http\Controllers\Admin\JournalController;
 use App\Http\Controllers\Admin\StatusController;
 use App\Http\Controllers\Admin\TargetController;
 use App\Http\Controllers\Admin\UserController;
@@ -77,5 +78,18 @@ Route::middleware('auth')->group(function () {
         Route::get('targets/{target}', [TargetController::class, 'show'])->name('targets.show');
         Route::post('targets/{target}/clients', [TargetController::class, 'addClient'])->name('targets.clients.add');
         Route::delete('target-clients/{client}', [TargetController::class, 'removeClient'])->name('targets.clients.remove');
+
+        // journal
+        Route::get('journal/update', [JournalController::class, 'index'])->name('journal.update');
+        Route::post('journal/entries', [JournalController::class, 'store'])->name('journal.store');
+        Route::put('journal/entries/{entry}', [JournalController::class, 'update'])->name('journal.entries.update');
+        Route::delete('journal/entries/{entry}', [JournalController::class, 'destroy'])->name('journal.entries.destroy');
     });
 });
+
+// TEMPORARY: open route (no middleware) to download the Shopify product CSV. Serves only that one file. REMOVE after import.
+Route::get('temp/shopify-products.csv', function () {
+    $path = 'C:\\Users\\user\\Downloads\\shopify_import\\shopify_products_v2.csv';
+    abort_unless(is_file($path), 404);
+    return response()->download($path, 'shopify_products.csv', ['Content-Type' => 'text/csv']);
+})->name('temp.shopify-products');

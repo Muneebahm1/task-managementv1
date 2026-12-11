@@ -1,10 +1,10 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'TaskFlow') — TaskFlow</title>
+    <title>@yield('title', 'TaskFlow') â€” TaskFlow</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
@@ -278,6 +278,11 @@
                     <i class="bi bi-bullseye"></i> Targets
                 </a>
             </li>
+            <li class="nav-item">
+                <a href="{{ route('admin.journal.update') }}" class="nav-link {{ request()->routeIs('admin.journal.*') ? 'active' : '' }}">
+                    <i class="bi bi-signpost-split"></i> journal
+                </a>
+            </li>
         </ul>
         @endif
         @endauth
@@ -323,7 +328,7 @@
     </button>
     <div class="topbar-search">
         <i class="bi bi-search search-icon"></i>
-        <input type="text" id="globalSearch" placeholder="Search tasks…" autocomplete="off">
+        <input type="text" id="globalSearch" placeholder="Search tasksâ€¦" autocomplete="off">
     </div>
     <div class="topbar-actions">
         @auth
@@ -480,11 +485,11 @@
                         </div>
                         <a href="${n.url}" style="font-size:13px;font-weight:600;color:#172B4D;text-decoration:none;
                                                   display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px;">
-                            <span style="color:#0052CC;font-family:monospace;">${n.task_key}</span> — ${n.title}
+                            <span style="color:#0052CC;font-family:monospace;">${n.task_key}</span> â€” ${n.title}
                         </a>
                         <div style="font-size:11px;color:#6B778C;margin-top:3px;">
                             <i class="bi bi-calendar3 me-1"></i>Due: ${n.due_date}
-                            ${n.assignee ? ' · <i class="bi bi-person me-1"></i>' + n.assignee : ''}
+                            ${n.assignee ? ' Â· <i class="bi bi-person me-1"></i>' + n.assignee : ''}
                         </div>
                     </div>
                     <button onclick="dismissToast('${n.id}')" class="btn-close" style="flex-shrink:0;font-size:11px;margin-top:2px;"></button>
@@ -517,7 +522,7 @@
                         </a>
                         <div style="font-size:11px;color:#9BA8B4;margin-top:2px;">
                             <i class="bi bi-calendar3 me-1"></i>${n.due_date}
-                            ${n.assignee ? ' · ' + n.assignee : ''}
+                            ${n.assignee ? ' Â· ' + n.assignee : ''}
                         </div>
                     </div>
                     <button onclick="dismiss('${n.id}')" class="btn-close" style="font-size:10px;flex-shrink:0;margin-top:4px;"></button>
@@ -569,7 +574,7 @@
     /* =====================================================
        TARGET DEADLINE NOTIFICATION SYSTEM
        Polls /admin/targets/check-deadlines every 5 min.
-       Shows a toast when any target has ≤10 days left.
+       Shows a toast when any target has â‰¤10 days left.
     ===================================================== */
     const TARGET_DISMISS_KEY = 'tf_target_{{ date("Y-m-d") }}';
 
@@ -606,7 +611,7 @@
                     </a>
                     <div style="font-size:11px;color:#6B778C;margin-top:3px;">
                         <i class="bi bi-calendar3 me-1"></i>Ends ${t.end_date}
-                        &nbsp;·&nbsp;<i class="bi bi-person-dash me-1"></i>${t.remaining_target} remaining / ${t.total_target}
+                        &nbsp;Â·&nbsp;<i class="bi bi-person-dash me-1"></i>${t.remaining_target} remaining / ${t.total_target}
                     </div>
                 </div>
                 <button onclick="dismissTargetNotif('${toastId}', 'target-${t.id}')"
